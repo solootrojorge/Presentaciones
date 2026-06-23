@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verivolt — Presentación de Proyectos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg:              #0b0f1a;
+            --color-bg-deep:         #070a12;
+            --color-surface:         #111827;
+            --color-text:            #e8edf5;
+            --color-text-secondary:  #94a3b8;
+            --color-text-muted:      #4b5563;
+            --color-accent-1:        #38bdf8;
+            --color-accent-2:        #818cf8;
+            --color-accent-3:        #34d399;
+            --color-glass-bg:        rgba(255,255,255,0.05);
+            --color-glass-border:    rgba(255,255,255,0.09);
+            --color-vignette:        rgba(0,0,0,0.45);
+            --font-display:          'Instrument Serif', Georgia, serif;
+            --font-body:             'DM Sans', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-layout">
+        <aside class="projects-sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <img src="Images/verivolt.png" alt="Verivolt">
+                </div>
+                <span class="sidebar-label">Proyectos</span>
+            </div>
+            <nav class="projects-nav">
+                <button class="project-btn active" data-project="isoband">
+                    <span class="project-btn-indicator"></span>
+                    <span class="project-btn-name">ISOBAND</span>
+                    <span class="project-btn-badge">Sensor de Voltaje</span>
+                </button>
+                <button class="project-btn" data-project="optiplus">
+                    <span class="project-btn-indicator"></span>
+                    <span class="project-btn-name">OPTIPLUS</span>
+                    <span class="project-btn-badge">Optimización de Señal</span>
+                </button>
+                <button class="project-btn" data-project="gpio">
+                    <span class="project-btn-indicator"></span>
+                    <span class="project-btn-name">GPIO</span>
+                    <span class="project-btn-badge">Expansión Digital</span>
+                </button>
+                <button class="project-btn" data-project="isoblock">
+                    <span class="project-btn-indicator"></span>
+                    <span class="project-btn-name">ISOBLOCK</span>
+                    <span class="project-btn-badge">Aislamiento Modular</span>
+                </button>
+                <button class="project-btn" data-project="isoflex">
+                    <span class="project-btn-indicator"></span>
+                    <span class="project-btn-name">ISOFLEX</span>
+                    <span class="project-btn-badge">Plataforma Flexible</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="sidebar-ver">v1.0</span>
+            </div>
+        </aside>
+        <main class="project-workspace">
+            <section id="isoband" class="project-view active">
+                <div class="bg-pulse"></div>
+                <div class="pcb-nodes"></div>
+
+    <header class="header">
+        <div class="energy-line"></div>
+        <div class="header-glow"></div>
+        <div class="header-top">
+            <div class="brand">
+                <div class="logo-pill">
+                    <img src="Images/verivolt.png" alt="Verivolt Logo" class="main-logo">
+                </div>
+                <h1 class="main-title">
+                    Isoband — Sensor de Voltaje
+                    <span class="main-title-sub">Medición · Instrumentación · Precisión</span>
+                </h1>
+            </div>
+        </div>
+        <div class="header-nav">
+            <nav class="tabs-nav">
+                <button class="tab-button active" data-tab="general">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                    General
+                </button>
+                <button class="tab-button" data-tab="version-actual">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.5"/><path d="M1 8s2.5-5.5 7-5.5 7 5.5 7 5.5-2.5 5.5-7 5.5S1 8 1 8z"/></svg>
+                    Versión actual
+                </button>
+                <button class="tab-button" data-tab="arquitectura-propuesta">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-4 3 3 5-5"/><path d="M12 6h2v2"/></svg>
+                    Arquitectura propuesta
+                </button>
+                <button class="tab-button" data-tab="etapa-entrada">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v14"/><path d="M1 8h14"/><circle cx="8" cy="8" r="3"/></svg>
+                    Etapa de entrada
+                </button>
+                <button class="tab-button" data-tab="power-supply">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4m0 0l-2-2m2 2l2-2"/><path d="M4 10h8"/><path d="M6 10v3a1 1 0 001 1h2a1 1 0 001-1v-3"/></svg>
+                    Power supply
+                </button>
+                <button class="tab-button" data-tab="etapa-salida">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5l-3 3 3 3"/><path d="M11 4.5l3 3-3 3"/><path d="M9.5 2l-3 12"/></svg>
+                    Etapa de salida
+                </button>
+                <button class="tab-button" data-tab="proximos-prototipos">
+                    <svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg>
+                    Próximos prototipos
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="general" class="tab-content active">
+
+            <div class="deck" id="general-deck">
+
+                <div class="slide active" data-slide="1">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:420px;height:420px;top:-100px;right:-60px;background:#f5b800;opacity:0.09;"></div>
+                        <div class="blob" style="width:280px;height:280px;bottom:-60px;left:-40px;background:#d4a000;opacity:0.07;"></div>
+                        <div class="blob" style="width:180px;height:180px;top:50%;left:60%;background:#f5d442;opacity:0.05;"></div>
+                    </div>
+
+                    <div class="content">
+                        <p class="eyebrow reveal d1">Medición de Alta Frecuencia</p>
+                        <h1 class="title reveal d2">Isoband</h1>
+                        <p class="bandwidth reveal d3">Ancho de banda objetivo: 10 MHz</p>
+
+                        <div class="general-hero-image reveal d3">
+                            <img src="Images/Isoband.png" alt="Isoband - Sensor de Voltaje">
+                        </div>
+
+                        <p class="gen-copy reveal d3">Transductor de voltaje aislado orientado a la medición de señales diferenciales rápidas y eventos transitorios.</p>
+                        <p class="gen-copy reveal d3">Esta presentación resume el rediseño propuesto para extender el desempeño de la plataforma actual hacia una nueva meta de ancho de banda y robustez funcional.</p>
+                    </div>
+                </div>
+
+            </div><!-- /#general-deck -->
+
+        </section>
+
+        <section id="version-actual" class="tab-content">
+            <div class="gradient-mesh">
+                <div class="blob" style="width:380px;height:380px;top:-80px;right:-50px;background:#f5a623;opacity:0.08;"></div>
+                <div class="blob" style="width:260px;height:260px;bottom:-50px;left:-30px;background:#f59e0b;opacity:0.07;"></div>
+                <div class="blob" style="width:160px;height:160px;top:40%;left:70%;background:#f97316;opacity:0.05;"></div>
+            </div>
+            <h2 class="section-title">Versión actual de Isoband</h2>
+            <p>Descripción del estado actual del sensor Isoband, sus especificaciones técnicas y prestaciones clave en medición de alta frecuencia.</p>
+            <ul>
+                <li>Ancho de banda y rendimiento actual.</li>
+                <li>Configuración de hardware y encapsulado.</li>
+                <li>Aplicaciones típicas y resultados de laboratorio.</li>
+            </ul>
+        </section>
+
+        <section id="arquitectura-propuesta" class="tab-content">
+
+            <div class="deck" id="arquitectura-deck">
+
+                <!-- ═══════════════════════════════════════════════
+                     SLIDE 1 — ARQUITECTURA PROPUESTA (overview)
+                ════════════════════════════════════════════════ -->
+                <div class="slide active" data-slide="1">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:480px;height:480px;top:-120px;right:-80px;background:#f5b800;opacity:0.10;"></div>
+                        <div class="blob" style="width:320px;height:320px;bottom:-80px;left:-60px;background:#d4a000;opacity:0.09;"></div>
+                        <div class="blob" style="width:200px;height:200px;top:42%;left:18%;background:#8fb336;opacity:0.07;"></div>
+                    </div>
+                    <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+
+                    <div class="content">
+                        <p class="section-label reveal">IsoBand — Rediseño</p>
+                        <h1 class="font-display text-[clamp(2.2rem,4.5vw,3.4rem)] font-normal leading-tight tracking-tight mb-2 reveal"
+                            style="background: linear-gradient(135deg, #f5b800 0%, #d4a000 50%, #8fb336 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            Arquitectura Propuesta
+                        </h1>
+                        <p class="text-[clamp(0.9rem,1.2vw,1.05rem)] text-text-secondary mb-0 reveal" style="max-width: 58ch;">
+                            El rediseño se estructura en tres frentes de ataque independientes, cada uno orientado a resolver una limitación concreta de la versión actual.
+                        </p>
+
+                        <div class="step-grid">
+                            <div class="step-card entrada reveal">
+                                <div class="step-number">Paso 01</div>
+                                <div class="step-icon">⚡</div>
+                                <div class="step-title">Etapa de Entrada</div>
+                                <div class="step-body">
+                                    Se rediseñó la topología de entrada y se seleccionaron nuevos componentes activos con mayor ancho de banda y mejor rechazo de modo común.
+                                </div>
+                                <div class="step-tags">
+                                    <span class="tag">Topología nueva</span>
+                                    <span class="tag">10 MHz</span>
+                                    <span class="tag">Alto CMRR</span>
+                                </div>
+                            </div>
+
+                            <div class="step-card power reveal">
+                                <div class="step-number">Paso 02</div>
+                                <div class="step-icon">🔋</div>
+                                <div class="step-title">Power Supply</div>
+                                <div class="step-body">
+                                    Se propusieron múltiples topologías de alimentación basadas en transformadores push-pull y flyback, junto con nuevos componentes de acondicionamiento de voltaje.
+                                </div>
+                                <div class="step-tags">
+                                    <span class="tag">Push-Pull</span>
+                                    <span class="tag">Flyback</span>
+                                    <span class="tag">4 topologías</span>
+                                </div>
+                            </div>
+
+                            <div class="step-card salida reveal">
+                                <div class="step-number">Paso 03</div>
+                                <div class="step-icon">📡</div>
+                                <div class="step-title">Etapa de Salida</div>
+                                <div class="step-body">
+                                    Se adoptarán amplificadores de bajo ruido y slew rate muy alto capaces de entregar una señal de salida de 10 V con selección de carga.
+                                </div>
+                                <div class="step-tags">
+                                    <span class="tag">Bajo ruido</span>
+                                    <span class="tag">Alto slew rate</span>
+                                    <span class="tag">10 V salida</span>
+                                    <span class="tag">50 Ω / alta carga</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="connector reveal">
+                            <div class="connector-dot"></div>
+                            <p class="connector-text">
+                                <strong>Estado:</strong> Etapas de entrada y power supply ya intervenidas — etapa de salida en fase de diseño activo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════
+                     SLIDE 2 — DESGLOSE POR BLOQUE (detalle)
+                ════════════════════════════════════════════════ -->
+                <div class="slide" data-slide="2">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:400px;height:400px;top:-100px;left:-60px;background:#f5b800;opacity:0.08;"></div>
+                        <div class="blob" style="width:280px;height:280px;bottom:-70px;right:-50px;background:#8fb336;opacity:0.08;"></div>
+                    </div>
+
+                    <div class="content">
+                        <p class="section-label reveal">Cambios por bloque</p>
+                        <h2 class="font-display text-[clamp(1.7rem,3.2vw,2.4rem)] font-normal mb-6 reveal">
+                            ¿Qué se modificó en cada etapa?
+                        </h2>
+
+                        <div style="display:grid; grid-template-columns:1fr; gap:0.85rem;">
+
+                            <div class="reveal" style="display:grid; grid-template-columns: 3px 1fr; gap:0; border-radius:12px; overflow:hidden; background: rgba(245,184,0,0.04); border: 1px solid rgba(245,184,0,0.12);">
+                                <div style="background: linear-gradient(180deg,#f5b800,#d4a000); min-height:100%;"></div>
+                                <div style="padding: 1rem 1.3rem;">
+                                    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+                                        <span style="font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#f5b800;">Etapa de Entrada</span>
+                                    </div>
+                                    <p style="font-size:clamp(0.82rem,1vw,0.92rem); color:#94a3b8; line-height:1.6; margin:0;">
+                                        Se identificó que la topología existente limitaba el ancho de banda y degradaba el CMRR a frecuencias altas.
+                                        El rediseño cambia la topología y reemplaza los componentes activos por dispositivos seleccionados para operar a <strong style="color:#e8edf5;">10 MHz</strong> manteniendo un <strong style="color:#e8edf5;">CMRR mejorado</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="reveal" style="display:grid; grid-template-columns: 3px 1fr; gap:0; border-radius:12px; overflow:hidden; background: rgba(245,158,11,0.04); border: 1px solid rgba(245,158,11,0.12);">
+                                <div style="background: linear-gradient(180deg,#f59e0b,#f97316); min-height:100%;"></div>
+                                <div style="padding: 1rem 1.3rem;">
+                                    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+                                        <span style="font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#f59e0b;">Power Supply</span>
+                                    </div>
+                                    <p style="font-size:clamp(0.82rem,1vw,0.92rem); color:#94a3b8; line-height:1.6; margin:0;">
+                                        El suministro de energía fue rediseñado desde cero. Se propusieron y evaluaron <strong style="color:#e8edf5;">cuatro topologías</strong> basadas en transformadores
+                                        <strong style="color:#e8edf5;">push-pull</strong> y <strong style="color:#e8edf5;">flyback</strong>, junto con nuevos componentes para el tratamiento y regulación de voltaje interno.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="reveal" style="display:grid; grid-template-columns: 3px 1fr; gap:0; border-radius:12px; overflow:hidden; background: rgba(52,211,153,0.04); border: 1px solid rgba(52,211,153,0.12);">
+                                <div style="background: linear-gradient(180deg,#34d399,#06b6d4); min-height:100%;"></div>
+                                <div style="padding: 1rem 1.3rem;">
+                                    <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+                                        <span style="font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#34d399;">Etapa de Salida</span>
+                                    </div>
+                                    <p style="font-size:clamp(0.82rem,1vw,0.92rem); color:#94a3b8; line-height:1.6; margin:0;">
+                                        Se implementarán amplificadores de <strong style="color:#e8edf5;">bajo ruido</strong> y <strong style="color:#e8edf5;">slew rate muy alto</strong> que permitan una señal de salida de <strong style="color:#e8edf5;">10 V</strong>,
+                                        con la posibilidad de seleccionar entre una salida adaptada a <strong style="color:#e8edf5;">50 Ω</strong> o a una <strong style="color:#e8edf5;">carga de alta impedancia</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /#arquitectura-deck -->
+
+            <!-- NAVIGATION -->
+            <div class="nav-controls">
+                <button class="nav-btn" onclick="changeArquitecturaSlide(-1)">&#8249;</button>
+                <div class="slide-dots" id="arquitectura-dots"></div>
+                <button class="nav-btn" onclick="changeArquitecturaSlide(1)">&#8250;</button>
+                <span class="slide-counter" id="arquitectura-counter">1 / 2</span>
+            </div>
+
+        </section>
+
+        <section id="etapa-entrada" class="tab-content">
+
+            <div class="deck" id="etapa-deck">
+
+                <div class="slide active" data-slide="1">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:420px;height:420px;top:-100px;right:-70px;background:#f5b800;opacity:0.09;"></div>
+                        <div class="blob two" style="width:290px;height:290px;bottom:-70px;left:-40px;background:#d4a000;opacity:0.08;"></div>
+                        <div class="blob three" style="width:220px;height:220px;top:48%;left:18%;background:#8fb336;opacity:0.06;"></div>
+                    </div>
+
+                    <div class="content">
+                        <p class="eyebrow reveal d1">Rediseño del front-end</p>
+                        <h1 class="etapa-title reveal d2">Etapa de entrada</h1>
+                        <p class="lead reveal d3">
+                            El primer cambio en la arquitectura fue la transición desde una topología de compensación por <strong style="color:#e8edf5;font-weight:600;">feedback de un amplificador</strong> hacia una topología basada en <strong style="color:#e8edf5;font-weight:600;">divisor de voltaje compensado</strong>, buscando una respuesta más estable y un mejor ajuste del frente de medición.
+                        </p>
+
+                        <div class="main-grid">
+                            <article class="section-card reveal d3">
+                                <div class="section-grid">
+                                    <div>
+                                        <div class="section-tag">Compensación de entrada</div>
+                                        <h2 class="section-heading">Cambio de topología y valores de ajuste</h2>
+                                        <p class="section-copy">
+                                            La primera modificación fue abandonar la compensación cerrada alrededor de un amplificador y migrar a un esquema de divisor compensado,                                             con el objetivo de mejorar el comportamiento del canal frente a distintos niveles de voltaje y facilitar una calibración más controlada.
+                                        </p>
+                                        <p class="section-copy">
+                                            Además, al utilizar un divisor de voltaje compensado con una conexión directa a tierra, se mejora el comportamiento de las cargas referidas a tierra que llegan al circuito, haciendo más predecible su interacción con la etapa de entrada.
+                                        </p>
+                                        <ul class="bullet-list">
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    Para altos voltajes, los valores que dieron el mejor compromiso de uso fueron
+                                                    <strong>10&nbsp;pF</strong> y <strong>2&nbsp;MΩ</strong>.
+                                                </span>
+                                            </li>
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    Para bajos voltajes, el ajuste que mejor funcionó fue
+                                                    <strong>100&nbsp;pF</strong> y <strong>50&nbsp;kΩ</strong>.
+                                                </span>
+                                            </li>
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    Esta separación permitió adaptar la respuesta de la red de entrada según el rango de operación buscado, manteniendo la idea de compensación como parte central del rediseño.
+                                                </span>
+                                            </li>
+                                        </ul>
+                                        <div class="spec-row">
+                                            <div class="spec-pill">Altos voltajes: 10 pF + 2 MΩ</div>
+                                            <div class="spec-pill">Bajos voltajes: 100 pF + 50 kΩ</div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="carousel" data-carousel>
+                                            <div class="carousel-track">
+                                                <div class="carousel-slide active">
+                                                    <img src="Images/Etapaentrada.png" alt="Topología anterior basada en feedback del amplificador">
+                                                    <div class="carousel-caption">Topología anterior basada en feedback del amplificador.</div>
+                                                </div>
+                                                <div class="carousel-slide">
+                                                    <img src="Images/simulacion.png" alt="Nuevo divisor de voltaje compensado">
+                                                    <div class="carousel-caption">Nuevo divisor de voltaje compensado — red resistiva/capacitiva.</div>
+                                                </div>
+                                                <div class="carousel-slide">
+                                                    <img src="Images/tabla.png" alt="Resultados de ajuste para alto y bajo voltaje">
+                                                    <div class="carousel-caption">Resultados de ajuste para alto y bajo voltaje.</div>
+                                                </div>
+                                            </div>
+                                            <div class="carousel-dots"></div>
+                                            <div class="carousel-controls">
+                                                <button class="carousel-btn" type="button" data-prev>&#8249;</button>
+                                                <button class="carousel-btn" type="button" data-next>&#8250;</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="section-card reveal d4">
+                                <div class="section-grid">
+                                    <div>
+                                        <div class="section-tag">Selección de amplificación</div>
+                                        <h2 class="section-heading">INA851, AD8066 y decisión final</h2>
+                                        <p class="section-copy">
+                                            En una siguiente etapa se evaluó el uso del <strong style="color:#e8edf5;font-weight:600;">INA851</strong> y del <strong style="color:#e8edf5;font-weight:600;">AD8066</strong> como opciones para la cadena de entrada, reservando este bloque para comparar su comportamiento real frente a las exigencias del ancho de banda y del manejo de modo común.
+                                        </p>
+                                        <ul class="bullet-list">
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    El <strong style="color:#e8edf5;font-weight:600;">INA851</strong> mostró problemas para alcanzar el ancho de banda requerido cuando debía tratar señales grandes, por lo que se decidió explorar una solución con amplificadores operacionales integrados en una misma pastilla.
+                                                </span>
+                                            </li>
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    Las pruebas indicaron que el INA degradaba la señal en la ganancia necesaria para la aplicación, lo que reducía su conveniencia práctica para esta etapa.
+                                                </span>
+                                            </li>
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    El <strong style="color:#e8edf5;font-weight:600;">AD8066</strong>, aunque ofrece 145 MHz de ancho de banda de pequeña señal, presentó una respuesta poco favorable ante la entrada de voltaje común dentro de este contexto de uso.
+                                                </span>
+                                            </li>
+                                            <li>
+                                                <span class="bullet-dot"></span>
+                                                <span class="bullet-text">
+                                                    Por esa razón se optó por un <strong style="color:#e8edf5;font-weight:600;">OPA2828</strong>, buscando un mejor tratamiento de esta condición y una plataforma más adecuada para el siguiente refinamiento del frente analógico.
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div>
+                                        <div class="carousel" data-carousel>
+                                            <div class="carousel-track">
+                                                <div class="carousel-slide active">
+                                                    <div class="placeholder-box"><span>Espacio para imagen 1: pruebas con INA851 y degradación de señal.</span></div>
+                                                    <div class="carousel-caption">Puedes insertar aquí formas de onda o comparaciones de respuesta con la ganancia utilizada.</div>
+                                                </div>
+                                                <div class="carousel-slide">
+                                                    <div class="placeholder-box"><span>Espacio para imagen 2: comportamiento del AD8066 frente a voltaje común.</span></div>
+                                                    <div class="carousel-caption">Conviene mostrar una captura donde se vea la limitación observada en la práctica.</div>
+                                                </div>
+                                                <div class="carousel-slide">
+                                                    <div class="placeholder-box"><span>Espacio para imagen 3: propuesta final con OPA2828.</span></div>
+                                                    <div class="carousel-caption">Aquí puede ir el esquema elegido o una comparación final entre alternativas.</div>
+                                                </div>
+                                            </div>
+                                            <div class="carousel-dots"></div>
+                                            <div class="carousel-controls">
+                                                <button class="carousel-btn" type="button" data-prev>&#8249;</button>
+                                                <button class="carousel-btn" type="button" data-next>&#8250;</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /#etapa-deck -->
+
+        </section>
+
+        <section id="power-supply" class="tab-content">
+
+            <div class="deck" id="power-deck">
+
+                <div class="slide active" data-slide="1">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:350px;height:350px;top:-60px;right:-50px;background:#38bdf8;opacity:0.07;"></div>
+                        <div class="blob two" style="width:240px;height:240px;bottom:-40px;left:-20px;background:#818cf8;opacity:0.06;"></div>
+                        <div class="blob three" style="width:180px;height:180px;top:48%;left:18%;background:#34d399;opacity:0.05;"></div>
+                    </div>
+
+                    <div class="content">
+                        <p class="eyebrow reveal d1">Diseño de alimentación</p>
+                        <h1 class="title reveal d2">Power supply aislada</h1>
+                        <p class="lead reveal d3">
+                            Para la etapa de alimentación se evaluaron cuatro posibilidades de fuente aislada usando tres controladores distintos:
+                            <strong style="color:#e8edf5;font-weight:600;">SN6507</strong>, <strong style="color:#e8edf5;font-weight:600;">MAX253</strong> y
+                            <strong style="color:#e8edf5;font-weight:600;">LT3999</strong>, todos ellos trabajando con transformadores push-pull tamaño 1209 de Würth
+                            con aislamiento de 5000&nbsp;V, además de un diseño adicional basado en <strong style="color:#e8edf5;font-weight:600;">LM5160</strong>
+                            actualmente en fase de pruebas.
+                        </p>
+
+                        <div class="main-grid">
+                            <div class="panel reveal d3">
+                                <h2 class="panel-title">Resumen de topologías</h2>
+                                <p class="panel-sub">
+                                    Cada opción explora un compromiso distinto entre potencia disponible, complejidad y comportamiento EMI, manteniendo como requisito
+                                    común un aislamiento del orden de 5&nbsp;kV en el transformador y compatibilidad con las tensiones internas de la arquitectura.
+                                </p>
+                                <ul class="bullet-list">
+                                    <li>
+                                        <span class="bullet-dot"></span>
+                                        <span class="bullet-text">
+                                            La opción basada en <strong>SN6507</strong> se apoya en un driver push-pull de 36&nbsp;V y hasta 0,5&nbsp;A por rama, ideal para
+                                            potencias aisladas típicas en el rango de 2–3&nbsp;W según la configuración del transformador.
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <span class="bullet-dot"></span>
+                                        <span class="bullet-text">
+                                            Con <strong>MAX253</strong> se evaluó una solución compacta orientada a interfaces aisladas, con una capacidad de salida típica
+                                            alrededor de 1&nbsp;W que resulta suficiente para varios escenarios de bias.
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <span class="bullet-dot"></span>
+                                        <span class="bullet-text">
+                                            El controlador <strong>LT3999</strong> ofrece dos interruptores de 1&nbsp;A a alta frecuencia, lo que permite escalar a niveles
+                                            de potencia superiores (del orden de varios watts) manteniendo tamaño de magnetics contenido.
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <span class="bullet-dot"></span>
+                                        <span class="bullet-text">
+                                            En paralelo se probó un esquema con <strong>LM5160</strong> en configuración Fly‑Buck, aprovechando su capacidad de hasta
+                                            1,5–2&nbsp;A para generar múltiples salidas aisladas con potencias también en el rango de varios watts; este circuito sigue
+                                            actualmente en fase de prueba y caracterización.
+                                        </span>
+                                    </li>
+                                </ul>
+                                <span class="iso-tag">Transformadores push-pull 1209 · aislamiento 5&nbsp;kV [diseño]</span>
+                            </div>
+
+                            <div class="panel reveal d4">
+                                <h2 class="panel-title">ESQUEMA</h2>
+                                <p class="panel-sub">
+                                    Aquí se resume visualmente la arquitectura de alimentación propuesta: driver, transformador push-pull 1209, rectificación y filtrado,
+                                    además de la variante con LM5160 y transformador de Coilcraft bajo prueba.
+                                </p>
+                                <div class="image-placeholder">
+                                    <img src="Images/PowerSupply.png" alt="Diagrama de los cuatro diseños de power supply" style="max-width:100%;height:auto;border-radius:12px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-designs reveal d4">
+                            <h2 class="panel-title">Variantes de fuente en evaluación</h2>
+                            <p class="panel-sub">
+                                Las cuatro opciones comparten el mismo requisito de aislamiento de 5&nbsp;kV y transformador push-pull 1209 de Würth,
+                                pero difieren en la estrategia de control, potencia disponible y grado de madurez actual del diseño.
+                            </p>
+                            <div class="design-grid">
+                                <div class="design-card">
+                                    <div class="badge-test"><span></span> Circuito bajo prueba</div>
+                                    <div class="design-chip">SN6507</div>
+                                    <div class="design-title">Push-pull aislado de baja potencia</div>
+                                    <div class="design-meta">
+                                        Potencia típica integrada de diseño en el rango de <strong>2–3&nbsp;W</strong>, limitada principalmente por corriente de switch,
+                                        pérdidas en el transformador y la rectificación.
+                                    </div>
+                                    <p class="design-note">
+                                        Esta implementación se encuentra en fase de prueba y validación de pérdidas y regulación, con layout muy compacto y magnetics tamaño 1209.
+                                    </p>
+                                </div>
+
+                                <div class="design-card">
+                                    <div class="badge-test"><span></span> Circuito bajo prueba</div>
+                                    <div class="design-chip">MAX253</div>
+                                    <div class="design-title">Driver clásico para 1&nbsp;W</div>
+                                    <div class="design-meta">
+                                        Diseñado para fuentes aisladas alrededor de <strong>1&nbsp;W</strong> en interfaces RS‑485/RS‑232, suficiente para variantes de bajo consumo.
+                                    </div>
+                                    <p class="design-note">
+                                        El circuito está bajo prueba para confirmar márgenes de potencia y comportamiento EMI, con margen de potencia más limitado que las otras opciones.
+                                    </p>
+                                </div>
+
+                                <div class="design-card">
+                                    <div class="badge-test"><span></span> Circuito bajo prueba</div>
+                                    <div class="design-chip">LT3999</div>
+                                    <div class="design-title">Alta frecuencia, más margen</div>
+                                    <div class="design-meta">
+                                        Dos switches de <strong>1&nbsp;A</strong> permiten apuntar a potencias de salida de varios watts usando transformadores compactos.
+                                    </div>
+                                    <p class="design-note">
+                                        Configuración actualmente en pruebas para validar temperatura y rendimiento a carga máxima con el transformador push-pull 1209.
+                                    </p>
+                                </div>
+
+                                <div class="design-card">
+                                    <div class="badge-test"><span></span> Circuito bajo prueba</div>
+                                    <div class="design-chip">LM5160 + Coilcraft</div>
+                                    <div class="design-title">Opción Fly‑Buck aislada</div>
+                                    <div class="design-meta">
+                                        Convertidor buck / Fly‑Buck de hasta <strong>1,5–2&nbsp;A</strong>, con potencial para alcanzar potencias aisladas del orden de 10&nbsp;W en aplicaciones de referencia.
+                                    </div>
+                                    <p class="design-note">
+                                        Implementación con transformador de Coilcraft pensada para múltiples salidas aisladas, en fase de prueba comparativa frente a las otras opciones y ajuste fino de regulación y pérdidas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /#power-deck -->
+
+        </section>
+
+        <section id="etapa-salida" class="tab-content">
+            <div class="gradient-mesh">
+                <div class="blob" style="width:370px;height:370px;top:-80px;right:-40px;background:#34d399;opacity:0.08;"></div>
+                <div class="blob" style="width:230px;height:230px;bottom:-50px;left:-30px;background:#06b6d4;opacity:0.07;"></div>
+                <div class="blob" style="width:150px;height:150px;top:55%;left:65%;background:#8fb336;opacity:0.05;"></div>
+            </div>
+            <h2 class="section-title">Etapa de salida</h2>
+            <p>Amplificador de salida, driver y acoplamiento para transmisión de la señal medida hacia el equipo de adquisición.</p>
+            <ul>
+                <li>Amplificador de aislamiento y ganancia.</li>
+                <li>Driver de línea y adaptación a 50 Ω.</li>
+                <li>Protección ante cortocircuitos en la salida.</li>
+            </ul>
+        </section>
+
+        <section id="proximos-prototipos" class="tab-content">
+
+            <div class="deck" id="proximos-deck">
+
+                <div class="slide active" data-slide="1">
+                    <div class="gradient-mesh">
+                        <div class="blob" style="width:420px;height:420px;top:-100px;right:-70px;background:#38bdf8;"></div>
+                        <div class="blob two" style="width:290px;height:290px;bottom:-70px;left:-40px;background:#818cf8;"></div>
+                        <div class="blob three" style="width:220px;height:220px;top:48%;left:18%;background:#34d399;opacity:0.06;"></div>
+                    </div>
+
+                    <div class="content">
+                        <p class="eyebrow reveal d1">Plan de validación</p>
+                        <h1 class="title reveal d2">Próximos prototipos</h1>
+                        <p class="lead reveal d3">
+                            La secuencia de trabajo para los siguientes prototipos se organiza en tres etapas principales: pruebas de entrada, validación de la nueva power supply
+                            y pruebas de salida con el front-end completo, manteniendo un orden claro entre lo que ya se está midiendo y lo que viene en las próximas semanas.
+                        </p>
+
+                        <div class="timeline-wrapper reveal d3">
+                            <div class="timeline-header">
+                                <div class="timeline-title">Línea de tiempo de pruebas</div>
+                                <div class="timeline-note">
+                                    Las fechas son referenciales y se ajustan conforme se cierran pruebas de cada bloque.
+                                </div>
+                            </div>
+
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-label">Prueba de entrada</div>
+                                    </div>
+                                    <div class="timeline-date">Completada</div>
+                                    <div class="timeline-body">
+                                        Cerrado el primer ciclo de pruebas de la <strong>etapa de entrada</strong>, incluyendo el divisor compensado y la selección de amplificadores.
+                                        A partir de estos resultados se fijan las condiciones de operación para el resto del sistema.
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-label">Prueba de power supply</div>
+                                    </div>
+                                    <div class="timeline-date">Ahora</div>
+                                    <div class="timeline-body">
+                                        En curso la validación de las <strong>cuatro variantes de fuente aislada</strong> (SN6507, MAX253, LT3999 y LM5160 + Coilcraft),
+                                        enfocada en eficiencia, regulación y comportamiento EMI bajo las condiciones de carga objetivo.
+                                    </div>
+                                </div>
+
+                                <div class="timeline-item">
+                                    <div class="timeline-marker">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-label">Prueba de salida</div>
+                                    </div>
+                                    <div class="timeline-date">En ~2 semanas</div>
+                                    <div class="timeline-body">
+                                        Una vez seleccionada la fuente, se arma el prototipo con la <strong>etapa de salida</strong> definitiva para verificar ancho de banda,
+                                        distorsión y respuesta completa del sistema con las condiciones de alimentación finales.
+                                        <div class="badge-soon">
+                                            <span></span> Hito planificado a corto plazo
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /#proximos-deck -->
+
+        </section>
+            </main><!-- /main-content ISOBAND -->
+        </section><!-- /#isoband -->
+
+        <!-- ══════════════════════════════════════════
+             OPTIPLUS — Placeholder
+        ══════════════════════════════════════════ -->
+        <section id="optiplus" class="project-view">
+            <div class="project-placeholder">
+                <div class="placeholder-glow"></div>
+                <div class="placeholder-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h2 class="placeholder-title">OPTIPLUS</h2>
+                <p class="placeholder-subtitle">Optimización de Señal · Amplificación · Precisión</p>
+                <div class="placeholder-status">
+                    <span class="status-dot"></span>
+                    <span>Contenido en preparación</span>
+                </div>
+                <p class="placeholder-desc">Este proyecto se encuentra actualmente en fase de definición. La documentación técnica y los esquemas estarán disponibles próximamente.</p>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             GPIO
+        ═══════════════════════════════════════════════ -->
+        <section id="gpio" class="project-view">
+            <div class="gpio-shell">
+
+                <!-- ══════════════════════════════════════
+                     HERO
+                ══════════════════════════════════════ -->
+                <div class="gpio-hero">
+                    <div class="gpio-hero-bg"></div>
+                    <div class="gpio-hero-content">
+                        <p class="gpio-eyebrow">Módulo de entrada/salida</p>
+                        <h1 class="gpio-hero-title">GPIO</h1>
+                        <p class="gpio-hero-sub">Desarrollo del módulo GPIO</p>
+                        <p class="gpio-hero-desc">
+                            Módulo de entradas/salidas digitales 24 V. Entradas sink/source y salidas sink
+                            a 24 V para control de relés de estado sólido (SSR).
+                        </p>
+                        <div class="gpio-pills">
+                            <span class="gpio-pill">24 V</span>
+                            <span class="gpio-pill">Sink / Source</span>
+                            <span class="gpio-pill">SSR</span>
+                            <span class="gpio-pill">PCB Prototype</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     CONCEPTO
+                ══════════════════════════════════════ -->
+                <div class="gpio-card-concept">
+                    <div class="gpio-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div class="gpio-card-body">
+                        <span class="gpio-card-label">Concepto</span>
+                        <p class="gpio-card-text">
+                            Módulo de entradas/salidas digitales 24 volts. Entradas sink/source y salidas sink
+                            a 24 V para control de relés de estado sólido.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     FLUJO DE TRABAJO
+                ══════════════════════════════════════ -->
+                <div class="gpio-flow">
+                    <div class="gpio-flow-header">
+                        <span class="gpio-flow-label">Flujo de trabajo</span>
+                        <h2 class="gpio-flow-title">Del concepto al prototipo</h2>
+                    </div>
+                    <div class="gpio-flow-steps">
+
+                        <div class="gpio-step">
+                            <div class="gpio-step-circle">1</div>
+                            <div class="gpio-step-line"></div>
+                            <div class="gpio-step-card">
+                                <h3 class="gpio-step-action">Definir</h3>
+                                <p class="gpio-step-desc">Requerimientos del módulo de E/S</p>
+                            </div>
+                        </div>
+
+                        <div class="gpio-step">
+                            <div class="gpio-step-circle">2</div>
+                            <div class="gpio-step-line"></div>
+                            <div class="gpio-step-card">
+                                <h3 class="gpio-step-action">Diseñar</h3>
+                                <p class="gpio-step-desc">Diagrama de bloques del sistema</p>
+                            </div>
+                        </div>
+
+                        <div class="gpio-step">
+                            <div class="gpio-step-circle">3</div>
+                            <div class="gpio-step-card">
+                                <h3 class="gpio-step-action">Fabricar</h3>
+                                <p class="gpio-step-desc">Prototipo de PCB</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     GALERÍA DE IMÁGENES
+                ══════════════════════════════════════ -->
+                <div class="gpio-gallery">
+                    <div class="gpio-figure">
+                        <div class="gpio-figure-header">
+                            <span class="gpio-figure-label">Especificaciones</span>
+                            <span class="gpio-figure-ref">GPIO Gateway</span>
+                        </div>
+                        <div class="gpio-figure-frame">
+                            <img src="Images/gpio_gatewat_specifications.png"
+                                 alt="Especificaciones técnicas del módulo GPIO Gateway"
+                                 loading="lazy">
+                        </div>
+                        <p class="gpio-figure-caption">Hoja de especificaciones del módulo GPIO Gateway</p>
+                    </div>
+                    <div class="gpio-figure">
+                        <div class="gpio-figure-header">
+                            <span class="gpio-figure-label">Prototipo</span>
+                            <span class="gpio-figure-ref">Gateway GPIO Board</span>
+                        </div>
+                        <div class="gpio-figure-frame">
+                            <img src="Images/gateway-gpio-board.png"
+                                 alt="Placa de prototipo del Gateway GPIO"
+                                 loading="lazy">
+                        </div>
+                        <p class="gpio-figure-caption">Placa del prototipo Gateway GPIO</p>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     ESTADO DEL PROYECTO
+                ══════════════════════════════════════ -->
+                <div class="gpio-status">
+                    <div class="gpio-status-indicator"></div>
+                    <div class="gpio-status-content">
+                        <span class="gpio-status-label">Estado del proyecto</span>
+                        <p class="gpio-status-text">
+                            Prototipo funcional. Módulo de E/S digitales 24 V con configuración sink/source
+                            en entradas y salidas para control de SSR. Pendiente de validación en campo.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             ISOBLOCK
+        ═══════════════════════════════════════════════ -->
+        <section id="isoblock" class="project-view">
+            <div class="isoblock-shell">
+
+                <!-- ══════════════════════════════════════
+                     HERO
+                ══════════════════════════════════════ -->
+                <div class="isoblock-hero">
+                    <div class="isoblock-hero-bg"></div>
+                    <div class="isoblock-hero-content">
+                        <p class="isoblock-eyebrow">Sensor de Voltaje</p>
+                        <h1 class="isoblock-hero-title">IsoBlock</h1>
+                        <p class="isoblock-hero-sub">Optimización de la Fuente de Alimentación</p>
+                        <p class="isoblock-hero-desc">
+                            Rediseño integral del sistema de alimentación del sensor aislado IsoBlock,
+                            orientado a reducir el consumo energético, ampliar el rango de voltaje de entrada
+                            y optimizar el costo de la lista de materiales (BOM).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     DIAGNÓSTICO Y DESAFÍOS
+                ══════════════════════════════════════ -->
+                <section class="isoblock-section">
+                    <div class="isoblock-section-header">
+                        <span class="isoblock-section-number">01</span>
+                        <h2 class="isoblock-section-title">Diagnóstico y Desafíos</h2>
+                    </div>
+                    <p class="isoblock-section-desc">
+                        El análisis inicial de la plataforma IsoBlock reveló cuatro áreas críticas que limitaban
+                        el rendimiento, la eficiencia y la viabilidad económica del diseño.
+                    </p>
+                    <div class="isoblock-grid-2col">
+                        <div class="isoblock-card">
+                            <ul class="isoblock-list">
+                                <li>
+                                    <span class="isoblock-list-icon">⚡</span>
+                                    <div>
+                                        <strong>Baja eficiencia</strong>
+                                        <span>Rendimiento deficiente en las fuentes del dominio de entrada y del power supply (IBPS).</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="isoblock-list-icon">🔌</span>
+                                    <div>
+                                        <strong>Corriente de arranque (Inrush Current)</strong>
+                                        <span>Problemas detectados en el encendido y rango limitado de voltaje de entrada.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="isoblock-list-icon">⛔</span>
+                                    <div>
+                                        <strong>Limitación de corriente</strong>
+                                        <span>Restricciones en los reguladores shunt de la etapa de salida.</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="isoblock-list-icon">💰</span>
+                                    <div>
+                                        <strong>Costos elevados</strong>
+                                        <span>Alto costo de materiales (BOM) debido a la dependencia de una tarjeta externa.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="isoblock-image-card">
+                            <div class="isoblock-image-frame">
+                                <img src="Images/IsoblockV1_Original.png" alt="IsoBlock V1 Original">
+                            </div>
+                            <p class="isoblock-image-caption">Placa original IsoBlock V1 — arquitectura de alimentación inicial.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════
+                     MEJORAS IMPLEMENTADAS
+                ══════════════════════════════════════ -->
+                <section class="isoblock-section">
+                    <div class="isoblock-section-header">
+                        <span class="isoblock-section-number">02</span>
+                        <h2 class="isoblock-section-title">Mejoras Implementadas</h2>
+                    </div>
+                    <div class="isoblock-mejoras-grid">
+                        <div class="isoblock-card isoblock-card-accent">
+                            <div class="isoblock-card-accent-bar" style="background:linear-gradient(90deg,#38bdf8,#818cf8);"></div>
+                            <h3 class="isoblock-card-title">Rediseño Push-Pull</h3>
+                            <p class="isoblock-card-body">
+                                Sustitución de la fuente del dominio de entrada y rediseño de sus reguladores de voltaje
+                                para optimizar el consumo energético y mejorar la eficiencia general del sistema.
+                            </p>
+                            <div class="isoblock-card-tags">
+                                <span class="isoblock-tag">Push-Pull</span>
+                                <span class="isoblock-tag">Reguladores</span>
+                                <span class="isoblock-tag">Bajo consumo</span>
+                            </div>
+                        </div>
+                        <div class="isoblock-card isoblock-card-accent">
+                            <div class="isoblock-card-accent-bar" style="background:linear-gradient(90deg,#34d399,#06b6d4);"></div>
+                            <h3 class="isoblock-card-title">Prototipo Flybuck</h3>
+                            <p class="isoblock-card-body">
+                                Creación de una tarjeta de pruebas basada en topología Flybuck para evaluar alternativas
+                                de rendimiento y validar el comportamiento frente a las especificaciones objetivo.
+                            </p>
+                            <div class="isoblock-card-tags">
+                                <span class="isoblock-tag">Flybuck</span>
+                                <span class="isoblock-tag">Prototipo</span>
+                                <span class="isoblock-tag">Validación</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="isoblock-image-pair">
+                        <div class="isoblock-image-frame">
+                            <img src="Images/IsoBlock_Modificada.jpeg" alt="IsoBlock Modificada">
+                            <p class="isoblock-image-caption">IsoBlock modificada — integración del nuevo diseño de fuente.</p>
+                        </div>
+                        <div class="isoblock-image-frame">
+                            <img src="Images/Power_Supply_Nueva.jpeg" alt="Power Supply Nueva">
+                            <p class="isoblock-image-caption">Nueva Power Supply — topología Flybuck en tarjeta de pruebas.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════
+                     COMPARATIVA BOM / RENDIMIENTO
+                ══════════════════════════════════════ -->
+                <section class="isoblock-section">
+                    <div class="isoblock-section-header">
+                        <span class="isoblock-section-number">03</span>
+                        <h2 class="isoblock-section-title">Comparativa BOM / Rendimiento</h2>
+                    </div>
+
+                    <div class="isoblock-table-group">
+
+                        <!-- Power Supply -->
+                        <div class="isoblock-table-wrap">
+                            <h3 class="isoblock-table-title">Power Supply (IBPS)</h3>
+                            <table class="isoblock-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th><span class="isoblock-th-label">Original</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--mejorada">Mejorada</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--impacto">Impacto</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="isoblock-td-name">Buck</td>
+                                        <td class="isoblock-td-value">$5.77 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">$1.60 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--impact" rowspan="2">
+                                            Ahorro de <strong>$15.57 USD</strong><br>
+                                            <span class="isoblock-td-note">y mayor rango de voltaje de entrada</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="isoblock-td-name">DC-DC Aislado</td>
+                                        <td class="isoblock-td-value">$14.40 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">$3.00 USD</td>
+                                    </tr>
+                                    <tr class="isoblock-tr-range">
+                                        <td class="isoblock-td-name">Rango</td>
+                                        <td class="isoblock-td-value">4 a 42 V</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">4 a 120 V</td>
+                                        <td class="isoblock-td-value isoblock-td-value--highlight">+78 V de margen</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Entrada Aislada -->
+                        <div class="isoblock-table-wrap">
+                            <h3 class="isoblock-table-title">Entrada Aislada</h3>
+                            <table class="isoblock-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th><span class="isoblock-th-label">Original</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--mejorada">Mejorada</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--impacto">Impacto</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="isoblock-td-name">Fuente Aislada</td>
+                                        <td class="isoblock-td-value">$8.68 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">$3.64 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--impact" rowspan="2">
+                                            Ahorro de <strong>$1.89 USD</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="isoblock-td-name">Charge Pump</td>
+                                        <td class="isoblock-td-value">$0.70 USD</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">$3.85 USD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Consumo Energético -->
+                        <div class="isoblock-table-wrap">
+                            <h3 class="isoblock-table-title">Consumo Energético</h3>
+                            <table class="isoblock-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th><span class="isoblock-th-label">Original</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--mejorada">Mejorada</span></th>
+                                        <th><span class="isoblock-th-label isoblock-th-label--impacto">Impacto</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="isoblock-td-name">Lado Aislado</td>
+                                        <td class="isoblock-td-value">1 W</td>
+                                        <td class="isoblock-td-value isoblock-td-value--positive">500 mW</td>
+                                        <td class="isoblock-td-value isoblock-td-value--impact">
+                                            Reducción del <strong>50%</strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════
+                     RESULTADOS OBTENIDOS
+                ══════════════════════════════════════ -->
+                <section class="isoblock-section">
+                    <div class="isoblock-section-header">
+                        <span class="isoblock-section-number">04</span>
+                        <h2 class="isoblock-section-title">Resultados Obtenidos</h2>
+                    </div>
+                    <div class="isoblock-metrics">
+                        <div class="isoblock-metric">
+                            <div class="isoblock-metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                            </div>
+                            <div class="isoblock-metric-value">50%</div>
+                            <div class="isoblock-metric-label">Reducción de consumo</div>
+                            <p class="isoblock-metric-desc">De 1 W a 500 mW en el lado aislado</p>
+                        </div>
+                        <div class="isoblock-metric">
+                            <div class="isoblock-metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="isoblock-metric-value">$17.46</div>
+                            <div class="isoblock-metric-label">Ahorro total en BOM</div>
+                            <p class="isoblock-metric-desc">Sumando optimizaciones en IBPS y entrada aislada</p>
+                        </div>
+                        <div class="isoblock-metric">
+                            <div class="isoblock-metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                            </div>
+                            <div class="isoblock-metric-value">120 V</div>
+                            <div class="isoblock-metric-label">Rango de entrada</div>
+                            <p class="isoblock-metric-desc">Incremento de 42 V a 120 V de operación</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════
+                     PRÓXIMOS PASOS
+                ══════════════════════════════════════ -->
+                <section class="isoblock-section isoblock-section--last">
+                    <div class="isoblock-section-header">
+                        <span class="isoblock-section-number">05</span>
+                        <h2 class="isoblock-section-title">Próximos Pasos</h2>
+                    </div>
+                    <div class="isoblock-roadmap">
+                        <div class="isoblock-step">
+                            <div class="isoblock-step-marker">
+                                <div class="isoblock-step-dot" style="background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,0.2);"></div>
+                                <div class="isoblock-step-line"></div>
+                            </div>
+                            <div class="isoblock-step-body">
+                                <div class="isoblock-step-label">Mejorar Ruido</div>
+                                <p class="isoblock-step-desc">
+                                    Se ha identificado un ruido de <strong>2 mVrms</strong> en la salida.
+                                    Se trabajará en el filtrado y apantallamiento para reducirlo por debajo de 1 mVrms.
+                                </p>
+                                <span class="isoblock-step-badge isoblock-step-badge--warn">En análisis</span>
+                            </div>
+                        </div>
+                        <div class="isoblock-step">
+                            <div class="isoblock-step-marker">
+                                <div class="isoblock-step-dot" style="background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,0.2);"></div>
+                                <div class="isoblock-step-line"></div>
+                            </div>
+                            <div class="isoblock-step-body">
+                                <div class="isoblock-step-label">Validación en Laboratorio</div>
+                                <p class="isoblock-step-desc">
+                                    Soldar la fuente externa a la IsoBlock modificada para realizar mediciones de laboratorio
+                                    de eficiencia y ruido, comparando los resultados contra las simulaciones.
+                                </p>
+                                <span class="isoblock-step-badge isoblock-step-badge--info">Próximamente</span>
+                            </div>
+                        </div>
+                        <div class="isoblock-step">
+                            <div class="isoblock-step-marker">
+                                <div class="isoblock-step-dot" style="background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,0.2);"></div>
+                            </div>
+                            <div class="isoblock-step-body">
+                                <div class="isoblock-step-label">Integración en Placa Principal</div>
+                                <p class="isoblock-step-desc">
+                                    Diseñar una nueva revisión de hardware que integre la fuente directamente en la placa
+                                    principal, eliminando por completo la tarjeta externa y reduciendo el BOM final.
+                                </p>
+                                <span class="isoblock-step-badge isoblock-step-badge--ok">Meta final</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════
+             ISOFLEX
+        ═══════════════════════════════════════════════ -->
+        <section id="isoflex" class="project-view">
+            <div class="isoflex-shell">
+
+                <!-- ══════════════════════════════════════
+                     HERO
+                ══════════════════════════════════════ -->
+                <div class="isoflex-hero">
+                    <div class="isoflex-hero-bg"></div>
+                    <div class="isoflex-hero-content">
+                        <p class="isoflex-eyebrow">Sensor Versátil</p>
+                        <h1 class="isoflex-hero-title">IsoFlex</h1>
+                        <p class="isoflex-hero-sub">Configuración por jumpers · Salida diferencial / single-ended / corriente</p>
+                        <p class="isoflex-hero-desc">
+                            La modificación del IsoFlex se orienta a adaptar el sensor para un rango de entrada
+                            de 0 a 1000 V y una salida de 4 a 20 mA, mediante la incorporación de una nueva red
+                            en la zona de alta tensión.
+                        </p>
+                        <p class="isoflex-hero-desc" style="margin-top:0.6rem;font-size:0.86rem;color:rgba(255,255,255,0.32);max-width:54ch">
+                            El sensor conserva su carácter versátil, permitiendo configurar por jumpers
+                            el tipo de salida según el escenario de medición.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     ADAPTACIÓN A ALTO VOLTAJE
+                ══════════════════════════════════════ -->
+                <div class="isoflex-feature">
+                    <div class="isoflex-feature-glow"></div>
+                    <div class="isoflex-feature-content">
+                        <span class="isoflex-feature-label">Foco del proyecto</span>
+                        <h2 class="isoflex-feature-title">Modificación de rango y salida</h2>
+                        <p class="isoflex-feature-desc">
+                            La modificación del IsoFlex se orienta a adaptar el sensor para un rango de entrada
+                            de 0 a 1000 V y una salida de 4 a 20 mA, mediante la incorporación de una nueva red
+                            en la zona de alta tensión. El sensor conserva su carácter versátil, permitiendo
+                            configurar por jumpers el tipo de salida según el escenario de medición.
+                        </p>
+                        <div class="isoflex-pills">
+                            <span class="isoflex-pill">0–1000 V</span>
+                            <span class="isoflex-pill">4–20 mA</span>
+                            <span class="isoflex-pill">Configuración por jumpers</span>
+                            <span class="isoflex-pill">Salida diferencial</span>
+                            <span class="isoflex-pill">Single-ended</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     GRID: CONTEXTO / OBJETIVO / VALIDACIÓN
+                ══════════════════════════════════════ -->
+                <div class="isoflex-grid-3col">
+
+                    <div class="isoflex-card">
+                        <div class="isoflex-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </div>
+                        <h3 class="isoflex-card-title">Contexto</h3>
+                        <p class="isoflex-card-body">
+                            Sensor versátil en el que, mediante jumpers, se configura el tipo de salida
+                            — diferencial, single-ended o corriente — sin requerir cambios en la placa.
+                        </p>
+                    </div>
+
+                    <div class="isoflex-card">
+                        <div class="isoflex-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                        </div>
+                        <h3 class="isoflex-card-title">Objetivo de la modificación</h3>
+                        <p class="isoflex-card-body">
+                            Entrada: 0 a 1000 V. Salida: 4 a 20 mA. Inclusión de una nueva red
+                            en la zona de alto voltaje para proteger y acondicionar la señal.
+                        </p>
+                        <div class="isoflex-card-specs">
+                            <span class="isoflex-spec">0–1000 V</span>
+                            <span class="isoflex-spec">4–20 mA</span>
+                            <span class="isoflex-spec">Alta tensión</span>
+                        </div>
+                    </div>
+
+                    <div class="isoflex-card">
+                        <div class="isoflex-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3 class="isoflex-card-title">Validación</h3>
+                        <p class="isoflex-card-body">
+                            Validación del comportamiento mediante simulación del circuito completo,
+                            verificando la respuesta en frecuencia y la precisión de la salida en todo el rango.
+                        </p>
+                        <div class="isoflex-tags">
+                            <span class="isoflex-tag">Simulación</span>
+                            <span class="isoflex-tag">Respuesta en frecuencia</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ══════════════════════════════════════
+                     IMAGEN TÉCNICA
+                ══════════════════════════════════════ -->
+                <div class="isoflex-figure">
+                    <div class="isoflex-figure-header">
+                        <span class="isoflex-figure-label">Esquemático</span>
+                        <span class="isoflex-figure-ref">IsoFlex — Rev. 1</span>
+                    </div>
+                    <div class="isoflex-figure-frame">
+                        <img src="Images/Esquematico_Cambios_IsoFlex.png"
+                             alt="Esquemático de cambios en IsoFlex — red de alto voltaje y acondicionamiento de salida"
+                             loading="lazy">
+                    </div>
+                    <p class="isoflex-figure-caption">
+                        Esquemático de los cambios implementados en IsoFlex — red de alta tensión para entrada de 0 a 1000 V,
+                        etapa de acondicionamiento y circuito de salida de 4 a 20 mA.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        </main><!-- /.project-workspace -->
+    </div><!-- /.portfolio-layout -->
+
+    <script src="script.js"></script>
+</body>
+</html>
