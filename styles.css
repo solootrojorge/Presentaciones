@@ -4970,6 +4970,14 @@ ul li::before {
     background: rgba(15,23,42,0.3);
 }
 
+.isoband-figure--prototype .isoband-figure-frame {
+    background: rgba(15,23,42,0.6);
+}
+
+.isoband-figure--prototype .isoband-figure-frame img {
+    max-height: 480px;
+}
+
 .isoband-figure-caption {
     font-size: 0.7rem;
     color: rgba(255,255,255,0.25);
